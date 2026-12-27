@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-cream text-ink font-sans antialiased; overflow-x: hidden; }
+
+/* graph-paper background, echoing the notebook-style reference */
+.grid-paper {
+  background-image:
+    linear-gradient(rgba(58,18,32,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58,18,32,.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.grid-paper-dark {
+  background-image:
+    linear-gradient(rgba(255,251,240,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,251,240,.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.tape {
+  background: repeating-linear-gradient(135deg, #7a2a3d 0 8px, #8d3a4d 8px 16px);
+  opacity: .92;
+}
+.barcode {
+  background: repeating-linear-gradient(90deg, #3A1220 0 2px, transparent 2px 4px, #3A1220 4px 5px, transparent 5px 8px, #3A1220 8px 11px, transparent 11px 13px);
+}
+.btn { @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-transform duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-pink/40; }
+.btn:hover:not([aria-disabled="true"]) { transform: translateY(-2px); }
+.eyebrow { @apply font-script text-2xl text-pink; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
